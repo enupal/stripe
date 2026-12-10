@@ -1,5 +1,17 @@
 # Stripe Payments Changelog
 
+## 6.1.1 - 2026.12.10
+### Fixed
+- Fixed a `TypeError` that occurred on Craft 5.12+ when loading an element with a Stripe Payment Forms, Products or Prices field, or when eager-loading plugin elements ([#431])
+- Fixed an error that occurred when processing an order if Stripe didn't return a country with the billing or shipping address ([#430])
+
+### Updated
+- Updated the `stripe/stripe-php` requirement to `^10.0|^13.0|^14.0|^15.0|^16.0` to avoid conflicts with other plugins, such as Freeform 5.19+ ([#432])
+
+[#430]: https://github.com/enupal/stripe/issues/430
+[#431]: https://github.com/enupal/stripe/issues/431
+[#432]: https://github.com/enupal/stripe/issues/432
+
 ## 6.1.0 - 2026.02.02
 ### Fixed
 - Added support for Craft 5.9.x ([#420])
