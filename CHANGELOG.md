@@ -1,6 +1,6 @@
 # Stripe Payments Changelog
 
-## 6.1.1 - 2026.12.10
+## 6.1.1 - 2026.12.11
 ### Fixed
 - Fixed a `TypeError` that occurred on Craft 5.12+ when loading an element with a Stripe Payment Forms, Products or Prices field, or when eager-loading plugin elements ([#431])
 - Fixed an error that occurred when processing an order if Stripe didn't return a country with the billing or shipping address ([#430])
