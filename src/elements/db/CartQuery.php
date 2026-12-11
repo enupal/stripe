@@ -80,7 +80,7 @@ class CartQuery extends ElementQuery
     {
         // Default orderBy
         if (!isset($config['orderBy'])) {
-            $config['orderBy'] = 'enupalstripe_carts.dateCreated';
+            $config['orderBy'] = ['enupalstripe_carts.dateCreated' => SORT_ASC];
         }
 
         parent::__construct($elementType, $config);
@@ -147,7 +147,7 @@ class CartQuery extends ElementQuery
         }
 
         if ($this->orderBy !== null && empty($this->orderBy) && !$this->structureId && !$this->fixedOrder) {
-            $this->orderBy = 'elements.dateCreated desc';
+            $this->orderBy = ['elements.dateCreated' => SORT_DESC];
         }
 
         return parent::beforePrepare();

@@ -108,7 +108,7 @@ class PaymentFormsQuery extends ElementQuery
     {
         // Default orderBy
         if (!isset($config['orderBy'])) {
-            $config['orderBy'] = 'enupalstripe_forms.dateCreated';
+            $config['orderBy'] = ['enupalstripe_forms.dateCreated' => SORT_ASC];
         }
 
         parent::__construct($elementType, $config);
@@ -209,7 +209,7 @@ class PaymentFormsQuery extends ElementQuery
         }
 
         if ($this->orderBy !== null && empty($this->orderBy) && !$this->structureId && !$this->fixedOrder) {
-            $this->orderBy = 'dateCreated desc';
+            $this->orderBy = ['dateCreated' => SORT_DESC];
         }
 
         return parent::beforePrepare();

@@ -321,7 +321,7 @@ class OrdersQuery extends ElementQuery
     {
         // Default orderBy
         if (!isset($config['orderBy'])) {
-            $config['orderBy'] = 'enupalstripe_orders.dateCreated';
+            $config['orderBy'] = ['enupalstripe_orders.dateCreated' => SORT_ASC];
         }
 
         parent::__construct($elementType, $config);
@@ -475,7 +475,7 @@ class OrdersQuery extends ElementQuery
         }
 
         if ($this->orderBy !== null && empty($this->orderBy) && !$this->structureId && !$this->fixedOrder) {
-            $this->orderBy = 'elements.dateCreated desc';
+            $this->orderBy = ['elements.dateCreated' => SORT_DESC];
         }
 
         return parent::beforePrepare();

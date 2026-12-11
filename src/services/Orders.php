@@ -1037,18 +1037,23 @@ class Orders extends Component
 
     /**
      * @param $addressData
-     * @return int
+     * @return int|null
      */
     private function getAddressId($addressData)
     {
         $address = new Address();
 
-        $countryId = $addressData['country'] ?? null;
+        // Stripe returns every address key, with null for anything it didn't collect
+        $countryId = null;
 
-        if (!is_int($countryId)){
-            $country = Stripe::$app->countries->getCountryByIso($countryId);
-            if ($country){
-                $countryId = $country->id;
+        if (!empty($addressData['country'])) {
+            if (is_numeric($addressData['country'])) {
+                $countryId = (int)$addressData['country'];
+            } else {
+                $country = Stripe::$app->countries->getCountryByIso($addressData['country']);
+                if ($country) {
+                    $countryId = $country->id;
+                }
             }
         }
 
@@ -1060,7 +1065,10 @@ class Orders extends Component
         $address->address1 = $addressData['line1'] ?? '';
         $address->address2 = $addressData['line2'] ?? '';
 
-        Stripe::$app->addresses->saveAddress($address, true);
+        if (!Stripe::$app->addresses->saveAddress($address, true)) {
+            Craft::error('Unable to save the order address: '.Json::encode($address->getErrors()), __METHOD__);
+            return null;
+        }
 
         return $address->id;
     }
