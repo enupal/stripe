@@ -128,7 +128,7 @@ class ConnectQuery extends ElementQuery
     {
         // Default orderBy
         if (!isset($config['orderBy'])) {
-            $config['orderBy'] = 'enupalstripe_connect.dateCreated';
+            $config['orderBy'] = ['enupalstripe_connect.dateCreated' => SORT_ASC];
         }
 
         parent::__construct($elementType, $config);
@@ -200,7 +200,7 @@ class ConnectQuery extends ElementQuery
         }
 
         if ($this->orderBy !== null && empty($this->orderBy) && !$this->structureId && !$this->fixedOrder) {
-            $this->orderBy = 'elements.dateCreated desc';
+            $this->orderBy = ['elements.dateCreated' => SORT_DESC];
         }
 
         if (!Stripe::$app->connects->isCommerceInstalled()) {

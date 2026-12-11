@@ -160,7 +160,7 @@ class Address extends Model
         $labels['businessName'] = Craft::t('enupal-stripe', 'Business Name');
         $labels['businessId'] = Craft::t('enupal-stripe', 'Business ID');
         $labels['businessTaxId'] = Craft::t('enupal-stripe', 'Business Tax ID');
-        $labels['countryId'] = Craft::t('enupal-stripe', 'State');
+        $labels['countryId'] = Craft::t('enupal-stripe', 'Country');
         $labels['stateName'] = Craft::t('enupal-stripe', 'State');
         return $labels;
     }
